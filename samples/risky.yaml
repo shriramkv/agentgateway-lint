@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+# A config with several real problems, for demonstrating the linter.
+config:
+  adminAddr: "0.0.0.0:9901"
+binds:
+  - port: 3000
+    listeners:
+      - protocol: HTTP
+        routes:
+          - policies:
+              cors:
+                allowOrigins:
+                  - "*"
+                allowCredentials: true
+            backends:
+              - ai:
+                  groups:
+                    - providers:
+                        - name: openai
+                          provider:
+                            openAI:
+                              model: gpt-4o
+                          backendAuth:
+                            key: "sk-live-1234567890abcdef"
+  - port: 3000
+    listeners:
+      - protocol: HTTP
+        routes:
+          - name: mcp-fanout
+            backends:
+              - mcp:
+                  targets:
+                    - name: everything

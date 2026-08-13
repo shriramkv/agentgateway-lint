@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+# A tidy config: named routes, scoped CORS, auth + rate limit on the LLM surface,
+# secrets by env reference, admin on loopback.
+config:
+  logging:
+    format: json
+  adminAddr: "127.0.0.1:9901"
+binds:
+  - port: 3000
+    listeners:
+      - protocol: HTTPS
+        routes:
+          - name: chat-completions
+            matches:
+              - path:
+                  pathPrefix: /chat
+            policies:
+              cors:
+                allowOrigins:
+                  - https://app.example.com
+                allowHeaders:
+                  - content-type
+              jwtAuth:
+                issuer: https://auth.example.com
+              rateLimit:
+                tokensPerMinute: 20000
+            backends:
+              - ai:
+                  groups:
+                    - providers:
+                        - name: openai
+                          provider:
+                            openAI:
+                              model: gpt-4o-mini
+                          backendAuth:
+                            key: "$OPENAI_API_KEY"

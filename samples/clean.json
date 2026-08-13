@@ -1,0 +1,19 @@
+{
+  "config": {"logging": {"format": "json"}, "adminAddr": "127.0.0.1:9901"},
+  "binds": [
+    {
+      "port": 8080,
+      "listeners": [
+        {
+          "protocol": "HTTPS",
+          "routes": [
+            {
+              "name": "health",
+              "policies": {"directResponse": {"status": 200, "body": "{\"status\":\"ok\"}"}}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

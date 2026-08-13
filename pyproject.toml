@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentgateway-lint"
+version = "0.1.0"
+description = "Static linter for agentgateway configuration files"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Shriram K Vasudevan"}]
+keywords = ["agentgateway", "aaif", "lint", "config", "security", "mcp", "llm"]
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+
+[project.scripts]
+agentgateway-lint = "agentgateway_lint.cli:main"
+
+[tool.setuptools]
+packages = ["agentgateway_lint"]
